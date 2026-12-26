@@ -1,0 +1,21 @@
+{% if not selected %}
+{% for subject,group in courses|groupby('subject') %}<h2>{{ subject }}</h2><section class="grid">
+{% for c in group %}<a class="card" href="/?course={{ c.id }}#shelf">{{ c.name }} →</a>{% endfor %}</section>{% endfor %}
+{% else %}
+<small>{{ selected.subject }}　 /　{% if courses|length>1 %}<a href="/#shelf">切换课程</a>{% else %}课程首页{% endif %}</small>
+<h2>{{ selected.name }}</h2>
+<div class="actions">
+{% for d in docs if d.section=='schedule' %}<a title="{{ d.title }}" href="/read/{{ d.id }}?course={{ course }}">正式课表 ↗</a>{% endfor %}
+{% if start %}<a class="btn" href="/read/{{ (resume or start).id }}?course={{ course }}">{{ '继续学习' if resume else '开始学习' }} →</a>{% endif %}
+{% if resume %}<span>上次读到 · {{ resume.short }}</span>{% endif %}</div>
+<section class="volumes">
+{% for (section,name),contents in books.items() %}
+<details class="volume {{ section }}" name="vol"><summary><small>VOL. {{ '%02d'|format(loop.index) }}</small><strong>{{ name }}</strong><span>{{ contents|length }} 篇　·　目录</span></summary>
+{% for d in contents %}<a href="/read/{{ d.id }}?course={{ course }}">{{ d.short }}{% if d.numbers %}<small>第 {{ d.numbers|join('、') }} 讲</small>{% endif %}</a>{% endfor %}
+</details>{% endfor %}</section>
+{% for section,title in [('plan','课程规划'),(none,'待归类资料')] %}
+{% set group=docs|selectattr('section','equalto',section)|list %}
+{% if group %}<details class="extras"><summary>{{ title }} · {{ group|length }}</summary>{% for d in group %}<a href="/read/{{ d.id }}?course={{ course }}">{{ d.title }}</a>{% endfor %}</details>{% endif %}
+{% endfor %}
+{% if not docs %}<p>这门课还没有发布教材。</p>{% endif %}
+{% endif %}

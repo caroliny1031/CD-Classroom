@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ item.title ~ ' · ' if item else '' }}CD Classroom · The Study</title>
+<link rel="stylesheet" href="/static/study.css?v=shelf2">
+<header><a href="/" class="brand"><b>CD</b> Classroom</a>{% if not locked %}<form method="post" action="/logout"><input type="hidden" name="form_key" value="{{ request.form_key }}"><button class="plain">退出此设备</button></form>{% endif %}</header>
+<main>
+{% if not item %}
+<section class="cover"><div><small>MY LIBRARY　 /　 私人书房</small><h1>The Study</h1>
+<i>Every question becomes a page. Every lesson becomes a chapter.</i><p>每一个问题，都可以成为书中的一页。<br>每一次课堂，都可以成为成长的一章。</p></div>
+<img src="/static/window.svg" width="480" height="295" alt="窗边的黑猫守着摊开的书，夕阳落在远山上。"></section>
+{% endif %}
+{% if locked %}<section class="paper login"><small>EX LIBRIS　✦　CD</small><h2>私人书房 · 设备登录</h2>
+{% if label %}<p>请将申请编号交给书房管理员，确认后再打开书房。</p><h2>{{ label }}</h2><p>申请有效期 15 分钟。只确认你本人发起的申请。</p><a class="btn" href="/">打开书房</a>
+{% else %}<p>首次使用请关联这台设备。登录后可以在这里查阅教材、课堂记录和提问原文。</p><form method="post" action="/pair"><input type="hidden" name="form_key" value="{{ request.form_key }}"><button>申请关联设备</button></form>{% endif %}</section>
+{% elif item %}<a class="back" href="/?course={{ course }}#shelf">← {{ current.book if current and current.book else '回到书房' }}</a><article class="paper" id="page"><small>{{ labels[item.kind] }}　 /　{{ item.created|datecn }}</small><h1>{{ item.title }}</h1>
+{% if current and current.section in ['practice','case','schedule'] %}<div class="pairing">讲义直达 {% for n,d in chapters|dictsort if current.section=='schedule' or n in current.numbers %}<a href="/read/{{ d.id }}?course={{ course }}#lecture-{{ n }}">第 {{ n }} 讲</a>{% endfor %}</div>{% endif %}
+{% if item.kind=='material' %}<div class="original">{{ item.body }}</div>{% else %}{{ html|safe }}{% endif %}
+{% if links %}<aside><h3>原始出处与相关记录</h3>{% for l in links %}<a href="/read/{{ l.id }}">{{ labels[l.kind] }} · {{ l.title }} ↗</a>{% endfor %}</aside>{% endif %}
+{% if versions|length>1 %}<aside><h3>发布历史</h3>{% for v in versions %}<a href="/read/{{ v.id }}">第 {{ loop.revindex }} 版 · {{ v.created|datecn }} {{ '（正在阅读）' if v.id==item.id }}</a>{% endfor %}</aside>{% endif %}<nav><a href="/">← 回到书房</a><a href="#page">回到页首 ↑</a></nav></article>
+{% else %}
+<form class="filters" action="/"><input type="search" name="q" value="{{ q }}" placeholder="搜索教材、课堂或提问原文" aria-label="搜索内容" maxlength="100">
+<select name="course" aria-label="选择课程"><option value="">全部课程</option>{% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if c.id==course }}>{{ c.subject }} · {{ c.name }}</option>{% endfor %}</select>
+<input type="hidden" name="kind" value="{{ kind }}"><button>查找</button></form>
+<nav id="shelf"><a class="{{ 'on' if catalog }}" href="/?course={{ course }}#shelf">课程书架</a>{% for key,label in labels.items() if key!='document' or q %}<a class="{{ 'on' if key==kind }}" href="{{ url_for('study',kind=key,course=course,q=q) }}#shelf">{{ label }}</a>{% endfor %}</nav>
+{% if catalog %}{% include 'shelf.html' %}{% else %}
+<section class="grid">{% for r in rows %}<a class="card {{ r.kind }}" href="/read/{{ r.id }}"><small>{{ labels[r.kind] }}　 /　 {{ r.created|datecn }}</small><h2>{{ r.title }}</h2><p>{{ r.preview }}</p><span>翻开{{ '教材' if r.kind=='document' else '记录' if r.kind=='lesson' else '原文' }}　→</span></a>
+{% else %}<div class="paper empty">{% if q or course or kind or page>1 %}没有找到对应的记录。 <a href="/">查看全部</a>{% else %}<h2>第一张书页，留给你们的第一堂课。</h2>老师保存课堂、收录问题或发布教材后，就能在这里读到了。{% endif %}</div>{% endfor %}</section>
+<nav>{% if page>1 %}<a href="{{ url_for('study',kind=kind,course=course,q=q,page=page-1) }}">← 上一页</a>{% endif %}{% if more %}<a href="{{ url_for('study',kind=kind,course=course,q=q,page=page+1) }}">下一页 →</a>{% endif %}</nav>
+{% endif %}{% endif %}</main><footer>CD CLASSROOM　 ·　 EST. 2026</footer></html>

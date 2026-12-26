@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 295" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#89b8b0"/><stop offset=".58" stop-color="#ffe4b0"/><stop offset="1" stop-color="#f1a26e"/></linearGradient>
+ <path id="arch" d="M130 237V133a116 116 0 0 1 232 0v104Z"/>
+ <clipPath id="frame"><use href="#arch"/></clipPath>
+ <g id="star" fill="#e5b76b"><path d="M0-11Q1-1 8 0 1 1 0 11-1 1-8 0-1-1 0-11"/></g>
+ <g id="book"><rect width="115" height="19" rx="5" fill="currentColor"/><path d="M111 3H11Q5 9 11 16H111Q107 9 111 3" fill="#ffe8bc"/><path d="M17 7H94M37 11H105" stroke="#d5b995"/></g>
+ <g id="leaf"><path d="M0 0Q-15-7-11-27Q5-18 0 0" fill="#6a9078"/><path d="M0 0L-8-19" stroke="#30594c"/></g>
+</defs>
+<use href="#arch" stroke="#c4a269" stroke-width="12"/><use href="#arch" fill="url(#sky)" stroke="#254a42" stroke-width="7"/>
+<g clip-path="url(#frame)">
+ <circle cx="284" cy="104" r="37" fill="#fff6cb"/><circle cx="284" cy="104" r="44" stroke="#fff6cb" opacity=".6"/>
+ <path d="M106 170Q165 110 221 141T330 129L385 106V244H106" fill="#97ada0"/>
+ <path d="M102 125Q163 136 196 167T323 177L388 145V240H110" fill="#688c7c"/>
+ <path d="M100 190Q197 219 295 163T380 168V245H100" fill="#39685e"/>
+ <path d="M150 80q12-4 16 4 2-10 12-12m7 23q7-2 11 3 1-7 8-9" stroke="#3b6257" stroke-width="2"/>
+ <path d="M240 10V240M120 113H245M245 113H375" stroke="#254a42" stroke-width="6"/>
+ <path d="M242 10V240M124 116H364" stroke="#d7bb83"/>
+</g>
+<use href="#star" x="92" y="67"/><use href="#star" x="401" y="102"/><use href="#star" x="375" y="44"/>
+<path d="M57 225H433L471 267H10Z" fill="#b48259"/><path d="M10 267H471L462 274H19Z" fill="#85563e"/>
+<ellipse cx="253" cy="249" rx="183" ry="9" fill="#744533" opacity=".45"/>
+<g stroke="#779881" stroke-width="2"><path d="M91 200Q99 131 48 101M88 178Q62 147 33 149M94 172Q115 127 105 101"/></g>
+<use href="#leaf" transform="translate(60 111) rotate(-21)"/><use href="#leaf" transform="translate(80 133) rotate(27)"/><use href="#leaf" transform="translate(81 139) rotate(-52)"/><use href="#leaf" transform="translate(105 120) rotate(47)"/><use href="#leaf" transform="translate(60 155) rotate(-48)"/><use href="#leaf" transform="translate(100 159) rotate(83)"/>
+<path d="M68 180H115L108 227H76Z" fill="#bf684c"/><path d="M61 175H122V185H61Z" fill="#e69c69"/>
+<use href="#book" transform="translate(53 228)" color="#30564d"/><use href="#book" transform="translate(61 210) scale(.9 1)" color="#c9863e"/><use href="#book" transform="translate(57 192) scale(.97 1)" color="#904c40"/>
+<!-- A sleepy cat on the sill -->
+<path d="M275 227Q263 190 291 169L282 129 309 145Q320 141 331 145L354 126 351 164Q368 184 348 202L364 232Z" fill="#203b38"/>
+<path d="M289 141L294 157 303 149M348 138L337 148 346 155" fill="#b97560"/>
+<path d="M300 171q6 8 12 0m15 0q6 8 12 0M316 179l4 3 4-3M297 180l-21-3m21 8-18 4m64-9 19-4m-19 9 18 4" stroke="#f8d69c" stroke-width="2" stroke-linecap="round"/>
+<path d="M340 224Q390 246 404 219T430 211" stroke="#203b38" stroke-width="14" stroke-linecap="round"/>
+<path d="M308 205L328 219 342 201" fill="#c35e41"/><circle cx="328" cy="221" r="4" fill="#ffd082"/>
+<path d="M131 257L166 215H307L342 257 234 266Z" fill="#315448"/>
+<path d="M140 253L167 211Q201 200 235 222Q264 200 305 211L331 253Q265 247 235 262Q198 247 140 253" fill="#ffeec9" stroke="#d6ad79" stroke-width="3"/>
+<path d="M235 222V261M174 220Q200 215 224 227M170 227Q199 221 224 234M166 234Q196 228 224 241M246 227Q274 214 300 220M246 234Q274 220 304 227M246 241Q274 227 308 234" stroke="#b69c72" stroke-width="1.6"/>
+<path d="M262 245L277 285 285 275 298 279 276 242Z" fill="#c4583e"/>
+</svg>
